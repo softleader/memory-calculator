@@ -39,7 +39,8 @@ func (wat WebApplicationType) Execute() (map[string]string, error) {
 }
 
 var ResolveWebAppType = func() (boot.ApplicationType, error) {
-	resolver, err := boot.NewWebApplicationResolver(os.Getenv("APPLICATION_CLASSES_PATH"), os.Getenv("APPLICATION_LIB_PATH"))
+	// layersDir 僅供上游判斷 virtual threads，此處只使用 Resolve() 的應用類型，因此留空
+	resolver, err := boot.NewWebApplicationResolver(os.Getenv("APPLICATION_CLASSES_PATH"), os.Getenv("APPLICATION_LIB_PATH"), "")
 	if err != nil {
 		return boot.None, err
 	}
