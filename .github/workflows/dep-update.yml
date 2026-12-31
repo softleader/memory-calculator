@@ -15,7 +15,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          # 相依套件可能要求比 go.mod 更新的 Go，而 setup-go 不會自動切換 toolchain
+          go-version: stable
       - name: Update dependencies
         run: go get -t -u ./...
       - name: Tidy
